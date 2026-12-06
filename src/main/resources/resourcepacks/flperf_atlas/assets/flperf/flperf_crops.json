@@ -1,0 +1,418 @@
+{
+  "butchery:textures/screens/butchers_knife_overlay.png": [
+    1920,
+    1080,
+    944,
+    488,
+    30,
+    36
+  ],
+  "butchery:textures/screens/hacksaw_overlay.png": [
+    1920,
+    1080,
+    942,
+    490,
+    34,
+    30
+  ],
+  "butchery:textures/screens/hammer_overlay.png": [
+    1920,
+    1080,
+    942,
+    490,
+    34,
+    32
+  ],
+  "butchery:textures/screens/rag_overlay.png": [
+    1920,
+    1080,
+    944,
+    490,
+    32,
+    34
+  ],
+  "butchery:textures/screens/salt_overlay.png": [
+    1920,
+    1080,
+    944,
+    492,
+    30,
+    28
+  ],
+  "butchery:textures/screens/skin_overlay.png": [
+    1920,
+    1080,
+    944,
+    490,
+    30,
+    34
+  ],
+  "butchery:textures/screens/skinning_knife_overlay.png": [
+    1920,
+    1080,
+    944,
+    492,
+    30,
+    28
+  ],
+  "butchery:textures/screens/sponge_overlay.png": [
+    1920,
+    1080,
+    946,
+    494,
+    30,
+    26
+  ],
+  "butchery:textures/screens/water_bottle_overlay.png": [
+    1920,
+    1080,
+    948,
+    490,
+    22,
+    32
+  ],
+  "superbwarfare:textures/crosshair/1p78.png": [
+    1024,
+    1024,
+    146,
+    474,
+    732,
+    364
+  ],
+  "superbwarfare:textures/crosshair/acog.png": [
+    1024,
+    1024,
+    472,
+    510,
+    124,
+    494
+  ],
+  "superbwarfare:textures/crosshair/apex_3x.png": [
+    1024,
+    1024,
+    12,
+    496,
+    998,
+    318
+  ],
+  "superbwarfare:textures/crosshair/elcan.png": [
+    700,
+    700,
+    154,
+    160,
+    392,
+    474
+  ],
+  "superbwarfare:textures/crosshair/hamr.png": [
+    1400,
+    1400,
+    348,
+    652,
+    706,
+    630
+  ],
+  "superbwarfare:textures/crosshair/lpvo.png": [
+    1024,
+    1024,
+    316,
+    440,
+    392,
+    522
+  ],
+  "superbwarfare:textures/crosshair/pso_1.png": [
+    1024,
+    1024,
+    60,
+    492,
+    746,
+    502
+  ],
+  "superbwarfare:textures/crosshair/qmk.png": [
+    1024,
+    1024,
+    246,
+    486,
+    534,
+    450
+  ],
+  "superbwarfare:textures/overlay/javelin/dir.png": [
+    512,
+    512,
+    442,
+    220,
+    70,
+    72
+  ],
+  "superbwarfare:textures/overlay/javelin/missile_green.png": [
+    512,
+    512,
+    266,
+    376,
+    74,
+    72
+  ],
+  "superbwarfare:textures/overlay/javelin/missile_red.png": [
+    512,
+    512,
+    360,
+    376,
+    72,
+    72
+  ],
+  "superbwarfare:textures/overlay/javelin/seek.png": [
+    512,
+    512,
+    360,
+    64,
+    72,
+    74
+  ],
+  "superbwarfare:textures/overlay/javelin/top.png": [
+    512,
+    512,
+    442,
+    126,
+    70,
+    74
+  ],
+  "superbwarfare:textures/overlay/vehicle/aircraft/bomb.png": [
+    512,
+    512,
+    110,
+    252,
+    292,
+    246
+  ],
+  "superbwarfare:textures/overlay/vehicle/aircraft/bomb_scope_pitch.png": [
+    2048,
+    2048,
+    822,
+    1020,
+    404,
+    10
+  ],
+  "superbwarfare:textures/overlay/vehicle/aircraft/common.png": [
+    1024,
+    1024,
+    462,
+    462,
+    100,
+    100
+  ],
+  "superbwarfare:textures/overlay/vehicle/aircraft/hud_base.png": [
+    1024,
+    1024,
+    366,
+    508,
+    292,
+    450
+  ],
+  "superbwarfare:textures/overlay/vehicle/aircraft/hud_base2.png": [
+    512,
+    512,
+    156,
+    156,
+    200,
+    200
+  ],
+  "superbwarfare:textures/overlay/vehicle/aircraft/hud_base_missile.png": [
+    1024,
+    1024,
+    356,
+    356,
+    314,
+    602
+  ],
+  "superbwarfare:textures/overlay/vehicle/common/compass_needle.png": [
+    512,
+    512,
+    216,
+    34,
+    82,
+    444
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/ac_130_gun.png": [
+    1024,
+    1024,
+    250,
+    504,
+    524,
+    268
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/cn_hpj_zooming.png": [
+    512,
+    512,
+    108,
+    108,
+    296,
+    296
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/cn_tank.png": [
+    1024,
+    1024,
+    318,
+    454,
+    390,
+    222
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/common_cannon.png": [
+    512,
+    512,
+    220,
+    252,
+    72,
+    40
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/common_cannon_zooming.png": [
+    1024,
+    1024,
+    238,
+    502,
+    548,
+    332
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/common_cross.png": [
+    512,
+    512,
+    220,
+    220,
+    72,
+    72
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/common_dynamic_cross.png": [
+    512,
+    512,
+    220,
+    220,
+    72,
+    72
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/common_fixed_point.png": [
+    512,
+    512,
+    252,
+    252,
+    8,
+    8
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/common_gun.png": [
+    512,
+    512,
+    206,
+    206,
+    100,
+    100
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/common_missile.png": [
+    512,
+    512,
+    224,
+    224,
+    64,
+    64
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/common_seek_missile.png": [
+    512,
+    512,
+    132,
+    132,
+    248,
+    248
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/laser_cannon.png": [
+    1024,
+    1024,
+    238,
+    502,
+    548,
+    28
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/nacelle.png": [
+    1024,
+    1024,
+    236,
+    236,
+    552,
+    612
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/ru_apc.png": [
+    1024,
+    1024,
+    350,
+    508,
+    324,
+    116
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/us_apc.png": [
+    512,
+    512,
+    158,
+    250,
+    196,
+    72
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/us_tank.png": [
+    1024,
+    1024,
+    318,
+    454,
+    390,
+    116
+  ],
+  "superbwarfare:textures/overlay/vehicle/helicopter/heli_base.png": [
+    512,
+    512,
+    172,
+    48,
+    168,
+    398
+  ],
+  "superbwarfare:textures/overlay/vehicle/helicopter/heli_driver_angle.png": [
+    512,
+    512,
+    248,
+    418,
+    16,
+    14
+  ],
+  "superbwarfare:textures/crosshair/pu.png": [
+    1024,
+    1024,
+    0,
+    502,
+    1024,
+    522
+  ],
+  "superbwarfare:textures/overlay/igla_9k38/igla_scope.png": [
+    1024,
+    1024,
+    170,
+    316,
+    854,
+    708
+  ],
+  "superbwarfare:textures/overlay/vehicle/aircraft/hud_line.png": [
+    512,
+    3024,
+    110,
+    0,
+    292,
+    3024
+  ],
+  "superbwarfare:textures/overlay/vehicle/aircraft/roll_hud_3p.png": [
+    512,
+    512,
+    8,
+    90,
+    498,
+    334
+  ],
+  "superbwarfare:textures/overlay/vehicle/crosshair/ac_130_cannon.png": [
+    1024,
+    1024,
+    62,
+    174,
+    900,
+    674
+  ]
+}

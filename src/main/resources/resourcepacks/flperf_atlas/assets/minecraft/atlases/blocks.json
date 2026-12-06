@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^sa_decor$",
+        "path": "^block/(ambulance|hatchback|pickup|police_car|sedan|van)/.*$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^g3project_doors_reborn$",
+        "path": "^block/(silo_door|tech_door1_base|tech_door1_blue_mask|g3_3x3_door|g3_3x3_door_v2|elevator|ship_door|tech_door_glass|plasma_door)$"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^g3project_doors_reborn$",
+        "path": "^(item/iron_door_1|item/iron_door_2|item/iron_door_3|item/iron_door_4|item/lab_door1|item/lab_door2|item/lab_door3|item/lab_door4|item/lab_door5|item/lab_door6|item/plasma_door|item/ship_door|item/silo_door|item/simple_door_1|item/simple_door_2|item/simple_door_3|item/simple_door_4|item/simple_door_5|item/tab_icon)$"
+      }
+    }
+  ]
+}

@@ -4,24 +4,26 @@
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 67 файлов, 3080 строк Java.
+Всего: 72 файлов, 3515 строк Java.
 
 ## 1. Пакеты
 
 | Пакет | Файлов | Строк |
 |---|---:|---:|
-| `faygolover.flperf` | 5 | 312 |
-| `faygolover.flperf.client` | 4 | 220 |
+| `faygolover.flperf` | 5 | 320 |
+| `faygolover.flperf.client` | 6 | 432 |
 | `faygolover.flperf.feature` | 9 | 842 |
 | `faygolover.flperf.mcreator` | 2 | 215 |
-| `faygolover.flperf.mixin` | 1 | 62 |
+| `faygolover.flperf.mixin` | 1 | 64 |
 | `faygolover.flperf.mixin.advancements` | 3 | 96 |
 | `faygolover.flperf.mixin.async_save` | 2 | 49 |
 | `faygolover.flperf.mixin.client.advancements_hide_ui` | 1 | 19 |
 | `faygolover.flperf.mixin.client.background_fps` | 1 | 17 |
 | `faygolover.flperf.mixin.client.distance` | 2 | 45 |
 | `faygolover.flperf.mixin.client.gpu_leak` | 1 | 40 |
+| `faygolover.flperf.mixin.client.overlay_crop` | 2 | 176 |
 | `faygolover.flperf.mixin.client.recipebook` | 2 | 29 |
+| `faygolover.flperf.mixin.client.texture_gc` | 1 | 37 |
 | `faygolover.flperf.mixin.despawn` | 2 | 75 |
 | `faygolover.flperf.mixin.orphan_tickets` | 1 | 16 |
 | `faygolover.flperf.mixin.recipebook` | 1 | 27 |
@@ -34,17 +36,19 @@
 ## 2. Классы
 
 ### `faygolover.flperf`
-- `Features`, 74 — Включение правок: config/flperf-mixins.properties.
+- `Features`, 76 — Включение правок: config/flperf-mixins.properties.
 - `FlPerf`, 52 — faygoLover's Performance: правки производительности и стабильности сборки S5.
 - `FlPerfCommands`, 73 — /flperf warm [here|clear], /flperf frozen [resume|kill ], /flperf tickets — для админов (op 2).
-- `PerfClientConfig`, 33 — Клиентские настройки: config/flperf-client.toml.
+- `PerfClientConfig`, 39 — Клиентские настройки: config/flperf-client.toml.
 - `PerfConfig`, 80 — Числовые настройки: config/flperf-common.toml.
 
 ### `faygolover.flperf.client`
 - `BackgroundFps`, 62 — Кадры и звук, когда игра не в фокусе (по образцу Dynamic FPS, его значения по умолчанию): мышь над окном — до 60 кадров, окно не в фокусе — 1 кадр в секунду и звук 25%, свёрнуто — кадры не рисуются и звук 0.
-- `ClientEvents`, 82 — Всё клиентское: дальность, видеопамять, кнопки книги рецептов и достижений, встроенный ресурспак атласа.
+- `ClientEvents`, 94 — Всё клиентское: дальность, видеопамять, кнопки книги рецептов и достижений, встроенный ресурспак атласа.
 - `DistanceState`, 41 — Дальность эллипсом: расстояние считается с растяжкой — по вертикали в vertical_scale раз, поперёк взгляда в side_scale раз.
 - `GpuLeak`, 35 — Очередь буферов на удаление: заполняется Cleaner-потоком, разбирается в тике клиента на потоке отрисовки.
+- `OverlayCrop`, 98 — Карта обрезанных без потери качества 2D-оверлеев (assets/flperf/flperf_crops.json из flperf_atlas).
+- `TextureGc`, 102 — LRU-очистка неиспользуемых тяжёлых SimpleTexture из TextureManager (VRAM).
 
 ### `faygolover.flperf.feature`
 - `Advancements`, 52 — Белый список достижений: id или маска «namespace:path*»; родители нужных достижений сохраняются автоматически.
@@ -62,7 +66,7 @@
 - `SharedDefaults`, 22 — Один объект «переменные игрока по умолчанию» на класс; вызывается из кода модов MCreator после трансформации.
 
 ### `faygolover.flperf.mixin`
-- `FlPerfMixinPlugin`, 62 — Правка = пакет mixin.
+- `FlPerfMixinPlugin`, 64 — Правка = пакет mixin.
 
 ### `faygolover.flperf.mixin.advancements`
 - `PlayerAdvancementsMixin`, 52 — В файле прогресса игрока остались тысячи выброшенных достижений — ваниль писала бы предупреждение на каждое при входе.
@@ -86,9 +90,16 @@
 ### `faygolover.flperf.mixin.client.gpu_leak`
 - `RenderTargetMixin`, 40 — Буфер кадра, который мод забыл уничтожить, освобождается после сборки мусора (через Cleaner, без finalize).
 
+### `faygolover.flperf.mixin.client.overlay_crop`
+- `GuiGraphicsCropMixin`, 70 — Пересчитывает координаты GuiGraphics.innerBlit для обрезанных без потерь 2D-оверлеев (butchery и др.).
+- `SuperbWarfareRenderHelperMixin`, 106 — Пересчитывает координаты Superb Warfare RenderHelper для обрезанных без потерь прицелов и HUD-оверлеев.
+
 ### `faygolover.flperf.mixin.client.recipebook`
 - `ImageButtonAccessor` (interface), 13 — *без описания*
 - `RecipeBookComponentMixin`, 16 — Книга рецептов никогда не открыта (даже если в сохранении стоит «открыта»).
+
+### `faygolover.flperf.mixin.client.texture_gc`
+- `TextureManagerGcMixin`, 37 — Отслеживает использование тяжёлых SimpleTexture и периодически выгружает неиспользуемые из VRAM.
 
 ### `faygolover.flperf.mixin.despawn`
 - `EnderManDespawnMixin`, 16 — Эндермен с блоком в руках может исчезнуть (блок выпадет — см.
@@ -140,13 +151,14 @@
 - `PlayerTickGuardMixin`, 25 — Сбой в тике игрока — игрок отключается с понятным сообщением, сервер работает дальше.
 - `ServerLevelBlockGuardMixin`, 63 — Запланированные и случайные тики блоков и жидкостей: сбой — блок замораживается вместо падения сервера.
 
-Классов без описания: 1 из 67.
+Классов без описания: 1 из 72.
 
 ## 3. Подписки на события
 
 | Событие | Кто слушает |
 |---|---|
 | `AddPackFindersEvent` | `ClientEvents.addPacks` |
+| `RegisterClientReloadListenersEvent` | `ClientEvents.addReloadListeners` |
 | `ScreenEvent.Init.Post` | `ClientEvents.onScreenInit` |
 | `ScreenEvent.Opening` | `ClientEvents.onScreenOpen` |
 | `TickEvent.ClientTickEvent` | `ClientEvents.onClientTick` |
@@ -168,7 +180,7 @@
 ## 7. Конфиги
 
 - common: `PerfConfig`, вызовов define 16
-- client: `PerfClientConfig`, вызовов define 6
+- client: `PerfClientConfig`, вызовов define 8
 
 ## 8. Что берёт из RP Core и что ему даёт
 
@@ -177,7 +189,7 @@
 ## 9. Связи с другими модами
 
 
-Миксины (46):
+Миксины (49):
 - `advancements.PlayerAdvancementsMixin` (mixins) → PlayerAdvancements.class
 - `advancements.RobitSkinMixin` (mixins) → targets = "mekanism.api.robit.AdvancementBasedRobitSkin", remap = false
 - `advancements.ServerAdvancementManagerMixin` (mixins) → ServerAdvancementManager.class
@@ -222,8 +234,11 @@
 - `client.distance.EntityDistanceMixin` (client) → Entity.class
 - `client.distance.OcclusionCullerEmbeddiumMixin` (client) → OcclusionCuller.class, remap = false
 - `client.gpu_leak.RenderTargetMixin` (client) → RenderTarget.class
+- `client.overlay_crop.GuiGraphicsCropMixin` (client) → GuiGraphics.class
+- `client.overlay_crop.SuperbWarfareRenderHelperMixin` (client) → targets = "com.atsuishio.superbwarfare.client.RenderHelper", remap = false
 - `client.recipebook.ImageButtonAccessor` (client) → ImageButton.class
 - `client.recipebook.RecipeBookComponentMixin` (client) → RecipeBookComponent.class
+- `client.texture_gc.TextureManagerGcMixin` (client) → TextureManager.class
 
 ## 10. Зарегистрированные id
 

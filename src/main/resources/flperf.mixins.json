@@ -55,7 +55,10 @@
     "client.distance.EntityDistanceMixin",
     "client.distance.OcclusionCullerEmbeddiumMixin",
     "client.gpu_leak.RenderTargetMixin",
+    "client.overlay_crop.GuiGraphicsCropMixin",
+    "client.overlay_crop.SuperbWarfareRenderHelperMixin",
     "client.recipebook.ImageButtonAccessor",
-    "client.recipebook.RecipeBookComponentMixin"
+    "client.recipebook.RecipeBookComponentMixin",
+    "client.texture_gc.TextureManagerGcMixin"
   ]
 }

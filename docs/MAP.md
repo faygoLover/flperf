@@ -28,7 +28,7 @@
 - `structures` → `feature/StructureLimits`, `StructureSpacing`; `terrablender` → `feature/SurfaceBiomes`;
 - `async_save` → `feature/AsyncSave`; `despawn`, `recipebook` — только миксины;
 - `mcreator`, `mcreator_advancements` → `mcreator/MCreatorTransformer` (правит байт-код чужих классов при загрузке), `SharedDefaults`;
-- клиент: `distance` → `client/DistanceState`; `gpu_leak` → `client/GpuLeak`; `background_fps` → `client/BackgroundFps`.
+- клиент: `distance` → `client/DistanceState`; `gpu_leak` → `client/GpuLeak`; `background_fps` → `client/BackgroundFps`; `overlay_crop` → `client/OverlayCrop`; `texture_gc` → `client/TextureGc`.
 
 **Команды админа.** `FlPerfCommands`: `/flperf warm`, `frozen`, `tickets`.
 
@@ -38,10 +38,10 @@
 |---|---|---|
 | `flperf` | вход, список правок, числа, команды | `FlPerf`, `Features` (все ключи с описанием), `PerfConfig`, `PerfClientConfig`, `FlPerfCommands` |
 | `feature` | логика серверных правок | класс по имени правки |
-| `client` | логика клиентских правок | `ClientEvents`, `DistanceState`, `GpuLeak`, `BackgroundFps` |
+| `client` | логика клиентских правок | `ClientEvents`, `DistanceState`, `GpuLeak`, `BackgroundFps`, `OverlayCrop`, `TextureGc` |
 | `mcreator` | правка сгенерированного MCreator кода | `MCreatorTransformer` |
 | `mixin` | плагин включения | `FlPerfMixinPlugin` |
-| `mixin.<ключ>` | миксины правки: `advancements`, `async_save`, `despawn`, `orphan_tickets`, `recipebook`, `safety`, `structures`, `sync_loads`, `terrablender`, `tick_guard`; клиентские — `client.advancements_hide_ui`, `client.background_fps`, `client.distance`, `client.gpu_leak`, `client.recipebook` | имя пакета = ключ правки |
+| `mixin.<ключ>` | миксины правки: `advancements`, `async_save`, `despawn`, `orphan_tickets`, `recipebook`, `safety`, `structures`, `sync_loads`, `terrablender`, `tick_guard`; клиентские — `client.advancements_hide_ui`, `client.background_fps`, `client.distance`, `client.gpu_leak`, `client.overlay_crop`, `client.recipebook`, `client.texture_gc` | имя пакета = ключ правки |
 
 ## 4. Хочу добавить… — рецепты
 

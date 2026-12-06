@@ -40,7 +40,9 @@ public final class Features {
         def("async_save", "level.dat и данные модов пишутся на диск в фоне; при остановке сервера запись дожидается");
         def("background_fps", "Игра не в фокусе: 1 кадр в секунду и звук 25%; мышь над окном — 60 кадров; свёрнута — без кадров и звука (вместо Dynamic FPS)");
         def("orphan_tickets", "Метки чанков модов от сущностей, которых больше нет (снаряды, техника), снимаются — чанки не висят загруженными вечно. /flperf tickets — кто держит чанки");
-        def("atlas_pack", "Встроенный ресурспак: огромные текстуры Tobacconist и Superb Warfare уменьшены (атлас блоков вдвое меньше)");
+        def("atlas_pack", "Встроенный ресурспак: фильтр GeckoLib в атласе, UV-перепаковка без потери качества и обрезанные оверлеи");
+        def("overlay_crop", "Пересчёт координат для обрезанных без потери качества 2D-оверлеев (Butchery, Superb Warfare) из flperf_atlas");
+        def("texture_gc", "Выгрузка неиспользуемых тяжёлых текстур (TaCZ, ChemLib, Anomaly, оверлеи) из видеопамяти по таймауту");
     }
 
     private static void def(String key, String comment) { def(key, "true", comment); }

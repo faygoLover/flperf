@@ -1,0 +1,1 @@
+{"parent":"minecraft:item/generated","textures":{"layer0":"g3project_doors_reborn:item/flperf_packed_1","particle":"g3project_doors_reborn:item/flperf_packed_1"},"elements":[{"from":[4.96,0.608,7.5],"to":[11.04,15.424,8.5],"faces":{"south":{"uv":[5.89062,7.73438,8.85938,14.96875],"texture":"#layer0"},"north":{"uv":[8.85938,7.73438,5.89062,14.96875],"texture":"#layer0"}}}]}

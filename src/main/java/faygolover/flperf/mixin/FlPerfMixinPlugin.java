@@ -43,8 +43,10 @@ public final class FlPerfMixinPlugin implements IMixinConfigPlugin {
         String feature = rest.substring(0, dot);
         if (!Features.on(feature)) return false;
         if (mixinClassName.contains("Embeddium") && !has("embeddium")) return false;
+        if (mixinClassName.contains("SuperbWarfare") && !has("superbwarfare")) return false;
         if (feature.equals("terrablender") && !has("terrablender")) return false;
         if (feature.equals("advancements_hide_ui") && !Features.on("advancements")) return false;
+        if (feature.equals("overlay_crop") && !Features.on("atlas_pack")) return false;
         return true;
     }
 

@@ -15,6 +15,8 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.AddPackFindersEvent;
@@ -34,6 +36,9 @@ public final class ClientEvents {
 
     public static void init(IEventBus modBus) {
         if (Features.on("atlas_pack")) modBus.addListener(ClientEvents::addPacks);
+        if ((Features.on("atlas_pack") && Features.on("overlay_crop")) || Features.on("texture_gc")) {
+            modBus.addListener(ClientEvents::addReloadListeners);
+        }
         if (Features.on("distance") || Features.on("gpu_leak")) MinecraftForge.EVENT_BUS.addListener(ClientEvents::onClientTick);
         if (Features.on("recipebook") || hideAdvancements()) MinecraftForge.EVENT_BUS.addListener(ClientEvents::onScreenInit);
         if (hideAdvancements()) MinecraftForge.EVENT_BUS.addListener(ClientEvents::onScreenOpen);
@@ -67,6 +72,13 @@ public final class ClientEvents {
     /** окно достижений не открывается (клавиша L, моды) */
     private static void onScreenOpen(ScreenEvent.Opening e) {
         if (e.getNewScreen() instanceof AdvancementsScreen) e.setCanceled(true);
+    }
+
+    private static void addReloadListeners(RegisterClientReloadListenersEvent e) {
+        e.registerReloadListener((ResourceManagerReloadListener) rm -> {
+            if (Features.on("atlas_pack") && Features.on("overlay_crop")) OverlayCrop.reload(rm);
+            if (Features.on("texture_gc")) TextureGc.clear();
+        });
     }
 
     private static void addPacks(AddPackFindersEvent e) {
