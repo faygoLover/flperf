@@ -33,7 +33,7 @@ public abstract class SuperbWarfareRenderHelperMixin {
                                   float alpha, boolean blend) {}
 
     @Inject(method = "preciseBlit(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/resources/ResourceLocation;FFFFFFFFF)V",
-            at = @At("HEAD"), cancellable = true, remap = false)
+            at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private static void flperf$cropPrecise(GuiGraphics gg, ResourceLocation loc, float x, float y, float blitOffset,
                                            float uOffset, float vOffset, float w, float h, float texW, float texH,
                                            CallbackInfo ci) {
@@ -62,7 +62,7 @@ public abstract class SuperbWarfareRenderHelperMixin {
     }
 
     @Inject(method = "innerBlit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/resources/ResourceLocation;FFFFFFFFFI)V",
-            at = @At("HEAD"), cancellable = true, remap = false)
+            at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private static void flperf$cropInnerColor(PoseStack pose, ResourceLocation loc, float x1, float x2, float y1, float y2,
                                               float blitOffset, float minU, float maxU, float minV, float maxV,
                                               int color, CallbackInfo ci) {
@@ -82,8 +82,8 @@ public abstract class SuperbWarfareRenderHelperMixin {
         }
     }
 
-    @Inject(method = "innerBlit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/resources/ResourceLocation;FFFFFFFFFZ)V",
-            at = @At("HEAD"), cancellable = true, remap = false)
+    @Inject(method = "innerBlit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/resources/ResourceLocation;FFFFFFFFFFZ)V",
+            at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private static void flperf$cropInnerAlpha(PoseStack pose, ResourceLocation loc, float x1, float x2, float y1, float y2,
                                               float blitOffset, float minU, float maxU, float minV, float maxV,
                                               float alpha, boolean blend, CallbackInfo ci) {
